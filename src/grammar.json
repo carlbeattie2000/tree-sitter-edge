@@ -77,11 +77,15 @@
         },
         {
           "type": "SYMBOL",
-          "name": "comment"
+          "name": "edge_statment"
         },
         {
           "type": "SYMBOL",
-          "name": "edge_statment"
+          "name": "_inline_directive"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "comment"
         }
       ]
     },
@@ -520,7 +524,7 @@
                 "name": "text"
               },
               "named": true,
-              "value": "javascript_only"
+              "value": "javascript"
             },
             {
               "type": "BLANK"
@@ -550,7 +554,7 @@
                 "name": "text"
               },
               "named": true,
-              "value": "html_escaped"
+              "value": "javascript"
             },
             {
               "type": "BLANK"
@@ -580,7 +584,7 @@
                 "name": "text"
               },
               "named": true,
-              "value": "javascript_escaped"
+              "value": "javascript"
             },
             {
               "type": "BLANK"
@@ -590,6 +594,107 @@
         {
           "type": "STRING",
           "value": "}}"
+        }
+      ]
+    },
+    "_inline_directive": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "@!component"
+              },
+              {
+                "type": "STRING",
+                "value": "@include"
+              },
+              {
+                "type": "STRING",
+                "value": "@vite"
+              },
+              {
+                "type": "STRING",
+                "value": "@stack"
+              },
+              {
+                "type": "STRING",
+                "value": "@eval"
+              },
+              {
+                "type": "STRING",
+                "value": "@includeIf"
+              },
+              {
+                "type": "STRING",
+                "value": "@inject"
+              },
+              {
+                "type": "STRING",
+                "value": "@let"
+              },
+              {
+                "type": "STRING",
+                "value": "@assign"
+              },
+              {
+                "type": "STRING",
+                "value": "@slot"
+              },
+              {
+                "type": "STRING",
+                "value": "@pushTo"
+              },
+              {
+                "type": "STRING",
+                "value": "@newError"
+              },
+              {
+                "type": "STRING",
+                "value": "@pushOnceTo"
+              }
+            ]
+          },
+          "named": true,
+          "value": "directive"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "directive_parameter"
+        }
+      ]
+    },
+    "directive_parameter": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "text"
+              },
+              "named": true,
+              "value": "javascript"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },

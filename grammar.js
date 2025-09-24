@@ -24,27 +24,49 @@ module.exports = grammar(html, {
 				$.erroneous_end_tag,
 
 				// Edge
-        $.keyword,
-        $.comment,
+				$.keyword,
 				$.edge_statment,
+        $._inline_directive,
+				$.comment,
 			),
 
-    comment: (_) => token(/\{\{--\s*[\w\s]+\s*--\}\}/),
+		comment: (_) => token(/\{\{--\s*[\w\s]+\s*--\}\}/),
 
-    keyword: ($) =>
-      alias(choice("@debugger"), $.directive),
+		keyword: ($) => alias(choice("@debugger"), $.directive),
 
 		edge_statment: ($) =>
 			choice($._mustache, $._mustache_escaped_html, $._mustache_escaped),
 
-		_mustache: ($) =>
-			seq("{{", optional(alias($.text, $.javascript_only)), "}}"),
+		_mustache: ($) => seq("{{", optional(alias($.text, $.javascript)), "}}"),
 
 		_mustache_escaped_html: ($) =>
-			seq("{{{", optional(alias($.text, $.html_escaped)), "}}}"),
+			seq("{{{", optional(alias($.text, $.javascript)), "}}}"),
 
 		_mustache_escaped: ($) =>
-			seq("@{{", optional(alias($.text, $.javascript_escaped)), "}}"),
+			seq("@{{", optional(alias($.text, $.javascript)), "}}"),
+
+		_inline_directive: ($) =>
+			seq(
+				alias(
+					choice(
+						"@!component",
+						"@include",
+						"@vite",
+						"@stack",
+						"@eval",
+						"@includeIf",
+            "@inject",
+            "@let",
+            "@assign",
+            "@newError",
+					),
+					$.directive,
+				),
+				$.directive_parameter,
+			),
+
+    directive_parameter: ($) =>
+      seq("(", optional(alias($.text, $.javascript)), ")"),
 
 		text: ($) => prec.right(repeat1($._text)),
 
