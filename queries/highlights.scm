@@ -8,11 +8,15 @@
   (directive_end)
 ] @tag
 
-; Mustache delimiters
-[
- "{{"
- "}}"
- "{{{"
- "}}}"
- "@{{"
- ] @keyword
+(mustache
+  "{{" @keyword
+  "}}" @keyword)
+
+(mustache_escaped
+  "@{{" @tag.delimiter
+  "}}" @tag.delimiter)
+
+(mustache_escaped_html
+  "{{{" @keyword
+  "}}}" @keyword)
+

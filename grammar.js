@@ -25,7 +25,7 @@ module.exports = grammar(html, {
 
 				// Edge
 				$.keyword,
-				$.edge_statment,
+				$.edge_statement,
 				$._inline_directive,
 				$.comment,
 				$.loop,
@@ -36,36 +36,19 @@ module.exports = grammar(html, {
 
 		keyword: ($) => alias(choice("@debugger"), $.directive),
 
-		edge_statment: ($) =>
-			choice($._mustache, $._mustache_escaped_html, $._mustache_escaped),
+		edge_statement: ($) =>
+			choice($.mustache, $.mustache_escaped_html, $.mustache_escaped),
 
-		_mustache: ($) => seq("{{", optional(alias($.text, $.javascript)), "}}"),
+		mustache: ($) => seq("{{", optional(alias($.text, $.javascript)), "}}"),
 
-		_mustache_escaped_html: ($) =>
+		mustache_escaped_html: ($) =>
 			seq("{{{", optional(alias($.text, $.javascript)), "}}}"),
 
-		_mustache_escaped: ($) =>
+		mustache_escaped: ($) =>
 			seq("@{{", optional(alias($.text, $.javascript)), "}}"),
 
 		_inline_directive: ($) =>
-			seq(
-				alias(
-					choice(
-						"@!component",
-						"@include",
-						"@vite",
-						"@stack",
-						"@eval",
-						"@includeIf",
-						"@inject",
-						"@let",
-						"@assign",
-						"@newError",
-					),
-					$.directive,
-				),
-				$.directive_parameter,
-			),
+			seq(alias(choice(/@\w+/, /@!\w+/), $.directive), $.directive_parameter),
 
 		loop: ($) => choice($._each),
 
@@ -82,9 +65,14 @@ module.exports = grammar(html, {
 		condtional: ($) => choice($._if, $._unless),
 
 		_condtional_operator: ($) =>
-			seq(
-				alias(/@(elseif|else)/, $.directive),
-				optional($._condtional_directive_body),
+			prec.right(
+				choice(
+					seq(
+						alias("@elseif", $.directive),
+						optional($._condtional_directive_body),
+					),
+					seq(alias("@else", $.directive), optional($._condtional_body)),
+				),
 			),
 
 		_if: ($) =>
@@ -113,7 +101,7 @@ module.exports = grammar(html, {
 
 					// Edge
 					$.keyword,
-					$.edge_statment,
+					$.edge_statement,
 					$._inline_directive,
 					$.comment,
 					$.loop,
@@ -137,7 +125,7 @@ module.exports = grammar(html, {
 
 					// Edge
 					$.keyword,
-					$.edge_statment,
+					$.edge_statement,
 					$._inline_directive,
 					$.comment,
 					$.loop,

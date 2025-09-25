@@ -77,7 +77,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "edge_statment"
+          "name": "edge_statement"
         },
         {
           "type": "SYMBOL",
@@ -498,24 +498,24 @@
       "named": true,
       "value": "directive"
     },
-    "edge_statment": {
+    "edge_statement": {
       "type": "CHOICE",
       "members": [
         {
           "type": "SYMBOL",
-          "name": "_mustache"
+          "name": "mustache"
         },
         {
           "type": "SYMBOL",
-          "name": "_mustache_escaped_html"
+          "name": "mustache_escaped_html"
         },
         {
           "type": "SYMBOL",
-          "name": "_mustache_escaped"
+          "name": "mustache_escaped"
         }
       ]
     },
-    "_mustache": {
+    "mustache": {
       "type": "SEQ",
       "members": [
         {
@@ -545,7 +545,7 @@
         }
       ]
     },
-    "_mustache_escaped_html": {
+    "mustache_escaped_html": {
       "type": "SEQ",
       "members": [
         {
@@ -575,7 +575,7 @@
         }
       ]
     },
-    "_mustache_escaped": {
+    "mustache_escaped": {
       "type": "SEQ",
       "members": [
         {
@@ -614,44 +614,12 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "@!component"
+                "type": "PATTERN",
+                "value": "@\\w+"
               },
               {
-                "type": "STRING",
-                "value": "@include"
-              },
-              {
-                "type": "STRING",
-                "value": "@vite"
-              },
-              {
-                "type": "STRING",
-                "value": "@stack"
-              },
-              {
-                "type": "STRING",
-                "value": "@eval"
-              },
-              {
-                "type": "STRING",
-                "value": "@includeIf"
-              },
-              {
-                "type": "STRING",
-                "value": "@inject"
-              },
-              {
-                "type": "STRING",
-                "value": "@let"
-              },
-              {
-                "type": "STRING",
-                "value": "@assign"
-              },
-              {
-                "type": "STRING",
-                "value": "@newError"
+                "type": "PATTERN",
+                "value": "@!\\w+"
               }
             ]
           },
@@ -740,30 +708,65 @@
       ]
     },
     "_condtional_operator": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "PATTERN",
-            "value": "@(elseif|else)"
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "@elseif"
+                },
+                "named": true,
+                "value": "directive"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_condtional_directive_body"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              }
+            ]
           },
-          "named": true,
-          "value": "directive"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_condtional_directive_body"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ]
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "@else"
+                },
+                "named": true,
+                "value": "directive"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_condtional_body"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     "_if": {
       "type": "SEQ",
@@ -854,7 +857,7 @@
           },
           {
             "type": "SYMBOL",
-            "name": "edge_statment"
+            "name": "edge_statement"
           },
           {
             "type": "SYMBOL",
@@ -939,7 +942,7 @@
           },
           {
             "type": "SYMBOL",
-            "name": "edge_statment"
+            "name": "edge_statement"
           },
           {
             "type": "SYMBOL",
