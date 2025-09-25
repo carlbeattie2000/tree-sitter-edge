@@ -1,0 +1,51 @@
+=======================
+Loops
+=======================
+
+@each(user in users)
+  <li>{{ user }}</li>
+@end
+
+@each(user in users)
+  <li>{{ user }} </li>
+@else
+  <li>do nothing</li>
+@end
+
+
+---
+
+(document
+  (loop
+    (directive_start)
+    (directive_parameter
+      (javascript))
+    (element
+      (start_tag
+        (tag_name))
+      (edge_statement
+        (mustache
+          (javascript)))
+      (end_tag
+        (tag_name)))
+    (directive_end))
+  (loop
+    (directive_start)
+    (directive_parameter
+      (javascript))
+    (element
+      (start_tag
+        (tag_name))
+      (edge_statement
+        (mustache
+          (javascript)))
+      (end_tag
+        (tag_name)))
+    (directive)
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (directive_end)))

@@ -1,0 +1,17 @@
+=======================
+Inline Directive
+=======================
+
+@include('testing')
+
+@let(user = 'virk')
+
+---
+
+(document
+  (directive)
+  (directive_parameter
+    (javascript))
+  (directive)
+  (directive_parameter
+    (javascript)))

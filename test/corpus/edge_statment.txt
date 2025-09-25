@@ -1,0 +1,22 @@
+=======================
+Edge Statments
+=======================
+
+{{ user }}
+
+{{{ 'escaped' }}}
+
+@{{ user }}
+
+---
+
+(document
+  (edge_statement
+    (mustache
+      (javascript)))
+  (edge_statement
+    (mustache_escaped_html
+      (javascript)))
+  (edge_statement
+    (mustache_escaped
+      (javascript))))

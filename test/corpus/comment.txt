@@ -1,0 +1,16 @@
+=======================
+Comments
+=======================
+
+{{-- comment --}}
+
+
+{{-- 
+  comment 
+--}}
+
+---
+
+(document
+  (comment)
+  (comment))
