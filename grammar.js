@@ -29,6 +29,7 @@ module.exports = grammar(html, {
 				$._inline_directive,
 				$.comment,
 				$.loop,
+				$.condtional,
 			),
 
 		comment: (_) => token(/\{\{--\s*[\w\s]+\s*--\}\}/),
@@ -78,6 +79,28 @@ module.exports = grammar(html, {
 				alias("@end", $.directive_end),
 			),
 
+		condtional: ($) => choice($._if, $._unless),
+
+		_condtional_operator: ($) =>
+			seq(
+				alias(/@(elseif|else)/, $.directive),
+				optional($._condtional_directive_body),
+			),
+
+		_if: ($) =>
+			seq(
+				alias("@if", $.directive_start),
+				$._condtional_directive_body,
+				alias("@end", $.directive_end),
+			),
+
+		_unless: ($) =>
+			seq(
+				alias("@unless", $.directive_start),
+				$._condtional_directive_body,
+				alias("@end", $.directive_end),
+			),
+
 		_loop_body: ($) =>
 			repeat1(
 				choice(
@@ -95,11 +118,36 @@ module.exports = grammar(html, {
 					$.comment,
 					$.loop,
 					$._loop_operator,
+					$.condtional,
 				),
 			),
 
 		_loop_directive_body: ($) =>
 			prec.right(seq($.directive_parameter, optional($._loop_body))),
+
+		_condtional_body: ($) =>
+			repeat1(
+				choice(
+					$.entity,
+					$.text,
+					$.element,
+					$.script_element,
+					$.style_element,
+					$.erroneous_end_tag,
+
+					// Edge
+					$.keyword,
+					$.edge_statment,
+					$._inline_directive,
+					$.comment,
+					$.loop,
+					$.condtional,
+					$._condtional_operator,
+				),
+			),
+
+		_condtional_directive_body: ($) =>
+			prec.right(seq($.directive_parameter, optional($._condtional_body))),
 
 		directive_parameter: ($) =>
 			seq("(", optional(alias($.text, $.javascript)), ")"),

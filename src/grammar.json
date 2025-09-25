@@ -90,6 +90,10 @@
         {
           "type": "SYMBOL",
           "name": "loop"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "condtional"
         }
       ]
     },
@@ -722,6 +726,99 @@
         }
       ]
     },
+    "condtional": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_if"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_unless"
+        }
+      ]
+    },
+    "_condtional_operator": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "PATTERN",
+            "value": "@(elseif|else)"
+          },
+          "named": true,
+          "value": "directive"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_condtional_directive_body"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "_if": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "@if"
+          },
+          "named": true,
+          "value": "directive_start"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_condtional_directive_body"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "@end"
+          },
+          "named": true,
+          "value": "directive_end"
+        }
+      ]
+    },
+    "_unless": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "@unless"
+          },
+          "named": true,
+          "value": "directive_start"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_condtional_directive_body"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "@end"
+          },
+          "named": true,
+          "value": "directive_end"
+        }
+      ]
+    },
     "_loop_body": {
       "type": "REPEAT1",
       "content": {
@@ -774,6 +871,10 @@
           {
             "type": "SYMBOL",
             "name": "_loop_operator"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "condtional"
           }
         ]
       }
@@ -794,6 +895,91 @@
               {
                 "type": "SYMBOL",
                 "name": "_loop_body"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "_condtional_body": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "entity"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "text"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "element"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "script_element"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "style_element"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "erroneous_end_tag"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "keyword"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "edge_statment"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_inline_directive"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "comment"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "loop"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "condtional"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_condtional_operator"
+          }
+        ]
+      }
+    },
+    "_condtional_directive_body": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "directive_parameter"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_condtional_body"
               },
               {
                 "type": "BLANK"
