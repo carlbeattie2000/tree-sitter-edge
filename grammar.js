@@ -26,8 +26,9 @@ module.exports = grammar(html, {
 				// Edge
 				$.keyword,
 				$.edge_statment,
-        $._inline_directive,
+				$._inline_directive,
 				$.comment,
+				$.loop,
 			),
 
 		comment: (_) => token(/\{\{--\s*[\w\s]+\s*--\}\}/),
@@ -55,18 +56,53 @@ module.exports = grammar(html, {
 						"@stack",
 						"@eval",
 						"@includeIf",
-            "@inject",
-            "@let",
-            "@assign",
-            "@newError",
+						"@inject",
+						"@let",
+						"@assign",
+						"@newError",
 					),
 					$.directive,
 				),
 				$.directive_parameter,
 			),
 
-    directive_parameter: ($) =>
-      seq("(", optional(alias($.text, $.javascript)), ")"),
+		loop: ($) => choice($._each),
+
+		_loop_operator: ($) =>
+			seq(alias("@else", $.directive), optional($._loop_directive_body)),
+
+		_each: ($) =>
+			seq(
+				alias("@each", $.directive_start),
+				$._loop_directive_body,
+				alias("@end", $.directive_end),
+			),
+
+		_loop_body: ($) =>
+			repeat1(
+				choice(
+					$.entity,
+					$.text,
+					$.element,
+					$.script_element,
+					$.style_element,
+					$.erroneous_end_tag,
+
+					// Edge
+					$.keyword,
+					$.edge_statment,
+					$._inline_directive,
+					$.comment,
+					$.loop,
+					$._loop_operator,
+				),
+			),
+
+		_loop_directive_body: ($) =>
+			prec.right(seq($.directive_parameter, optional($._loop_body))),
+
+		directive_parameter: ($) =>
+			seq("(", optional(alias($.text, $.javascript)), ")"),
 
 		text: ($) => prec.right(repeat1($._text)),
 
